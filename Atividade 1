@@ -1,0 +1,23 @@
+Bootcamp Machine Learning – Atlântico Avanti 
+Atividade 1
+Carlos Eduardo Queiroz Pettan 
+
+1. Explique, com suas palavras, o que é machine learning?
+Significa, em tradução, “aprendizado de máquina”, e é uma área da inteligência artificial em que os softwares são programados para armazenarem padrões a partir de dados de forma automatizada por meio de algoritmos específicos para cada situação, analisando as características das informações, sejam elas em palavras, imagens, etc, programado para trabalhar de formas diferentes, com dados  pré-estabelecidos, por padrões de características ou por tentativa e erro. A partir desses dados, o computador mantém um padrão estabelecido de retorno com informações selecionadas e organizadas.
+
+2. Explique o conceito de conjunto de treinamento, conjunto de validação e
+conjunto de teste em machine learning:
+Training set (treinamento): sãos os dados utilizados para treinamento do algoritmo, adquirindo padrões e definindo parâmetros para que possa otimizar seus resultados.
+Validation set (validação): são dados selecionados durante o aprendizado do algoritmo como parâmetros de referência e ajuste de padrões, estabelecendo limites de análise para não sobrecarregar a análise do sistema (overfitting).
+Test set (teste): são dados segregados para uso exclusivamente do final do treinamento do algoritmo e da validação para avaliar o desempenho de análise de dados ainda desconhecidos pelo computador, para medir a capacidade e eficiência do sistema.
+
+3. Explique como você lidaria com dados ausentes em um conjunto de dados
+de treinamento:
+Esses dados são registros incompletos, com informações faltantes (missing values), esses dados necessitam ser tratados com a obtenção de média para dados numéricos, mediana para dados com valores irreais ou moda para dados categóricos. A complementação desses dados podem ser feitas com o auxílio de alguma extensão específica do algoritmo para trabalhar com dados ausentes.
+
+4. O que é uma matriz de confusão e como ela é usada para avaliar o
+desempenho de um modelo preditivo?
+A matriz de confusão é usada para mostrar os erros e acertos do algoritmo, servindo como base de avaliação para classificação dos modelos onde são apontados a acurácia para os dados considerados positivos, a precisão para os acertos definitivos entre os positivos e a sensibilidade para estabelecer quantos dados realmente positivos o sistema apresentou.  Trabalha com indicadores do tipo VP (verdadeiro-positivo), VN (verdadeiro-negativo), FP (falso-positivo) e FN (falso-negativo), e estabelece um score da média entre precisão e sensibilidade (recall) .
+
+5. Em quais áreas (tais como construção civil, agricultura, saúde, manufatura, entre outras) você acha mais interessante aplicar algoritmos de Machine Learning?
+Em meu objetivo de estudos que são Automação Industrial e Aeroespacial, acho mais interessante para manufatura e análise de dados. Na parte da automação, é possível estabelecer padrões de funcionamento de máquinas e criar alertas quando os dados coletados começam a ter desvios de padrão a fim de prevenir falhas, pode também analisar defeitos de produção em produtos, pode contribuir em maior controle do uso de matérias-primas, consegue prever demandas a partir da capacidade produtiva atual e robôs podem otimizar tarefas e solicitar insumos. Para o setor aeroespacial, o aprendizado de máquina pode contribuir para a otimização de controles de atitude e navegação de veículos espaciais para o planejamento de trajetórias mais eficientes, processamento de imagens de satélite para detecção de anomalias na superfície terrestre como desmatamento e poluição, gerenciamento do controle térmico com a previsão de orbita e acionamento da intensidade correta de atuadores para economia energética.
