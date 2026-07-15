@@ -36,25 +36,111 @@ elementos que estão presentes em apenas uma das listas.
 
 4. Dada uma lista de números inteiros, escreva uma função para encontrar o
 segundo maior valor na lista.
+  def segundo_maior(lista):
+    if len(lista) < 2:
+      return None
+    maior = segundo = float('-inf')
+    for numero in lista:
+      if numero > maior:
+        segundo = maior
+        maior = numero
+      elif maior > numero > segundo:
+        segundo = numero
+    if segundo == float('-inf'):
+      return None
+    return segundo
+    print(segundo_maior(numeros))
 
 5. Crie uma função que receba uma lista de tuplas, cada uma contendo o
 nome e a idade de uma pessoa, e retorne a lista ordenada pelo nome das
 pessoas em ordem alfabética.
+  def ordenar_por_nome(lista):
+    return sorted(lista, key=lambda pessoa: pessoa[0])
+  resultado = ordenar_por_nome(pessoas)
+  print(resultado)
 
 6. Como identificar e tratar outliers em uma coluna numérica usando desvio
 padrão ou quartis?
+  Desvio padrão: quando dados seguem uma distribuição normal, 3x abaixo da média ou 3x acima da média 
+  import pandas as pd
+  df = pd.DataFrame({"valor": []})
+  media = df["valor"].mean()
+  desvio = df["valor"].std()
+  limite_inferior = media - 3 * desvio
+  limite_superior = media + 3 * desvio
+  outliers = df[(df)["valor"] < limite_inferior) | (df["valor"] > limite_superior)]
+  print(outliers)
+  Quartis (IQR): usado quando os desvios não seguem uma distribuição normal.
+  import pandas as pd
+  df = pd.DataFrame({"valor": []})
+  Q1 = df["valor"].quantile(0.25)
+  Q3 = df["valor"].quantile(0.75)
+  IQR = Q3 - Q1
+  limite_inferior = Q1 - 1.5 * IQR
+  limite_superior = Q3 + 1.5 * IQR
+  outliers = df[(df["valor"] < limite_inferior) | (df["valor"] > limite_superior)]
+  print(outliers)
 
 7. Como concatenar vários DataFrames (empilhando linhas ou colunas),
 mesmo que tenham colunas diferentes?
 Dica: Utiliza-se pd.concat() especificando axis=0 (linhas) ou axis=1
 (colunas). Quando há colunas diferentes, os valores ausentes são
 preenchidos com NaN.
+  Concatenação de linhas:
+  import pandas as pd
+  df1 = pd.DataFrame({
+    "Nome": [],
+    "Idade": []
+  })
+  df2 = pd.DataFrame({
+    "Nome": [],
+    "Cidade": []
+  })
+  resultado = pd.concat([df1, df2], ignore index=True)
+  print(resultado)
+  Concatenação de colunas:
+  import pandas as pd
+  df1 = pd.DataFrame({
+    "Nome": []
+  })
+  df2 = pd.DataFrame({
+    "Idade": []
+  })
+  resultado = pd.concat([df1, df2], axis=1)
+  print(resultado)
+  Para controle das colunas:
+  resultado = pd.concat([df1, df2], join='inner')
 
 8. Utilizando pandas, como realizar a leitura de um arquivo CSV em um
 DataFrame e exibir as primeiras linhas?
+  Utilizando a função "pd.read_csv()".
+  import pandas as pd
+  df = pd.read_csv("dados.csv")
+  print(df.head())
 
 9. Utilizando pandas, como selecionar uma coluna específica e filtrar linhas
 em um “DataFrame” com base em uma condição?
+  Pode-se utilizar o nome da coluna e filtrar as linhas com condições logicas
+  import pandas as pd
+  df = pd.DataFrame({
+  "Nome": [],
+  "Idade": [],
+  "Cidade" []
+  })
+  print(df["Nome])
+  filtro = df[df["Idade"] > 25]
+  print(filtro)
 
 10. Utilizando pandas, como lidar com valores ausentes (NaN) em um
 DataFrame?
+  Primeiro, identificar os valores ausentes e fazer a contagem:
+  print(df.isna().sum())
+  Segundo, remover valores ausentes:
+  df_sem_nan = df.dropna()
+  print(df_sem_nan)
+  Remover colunas que contém "NaN":
+  df_sem_colunas = df.dropna(axis=1)
+  Substituir por algum valor específico:
+  df["Idade"] = df["Idade"].fillna(0)
+  Verificar se ainda existem valores:
+  print(df.isna().sum())
